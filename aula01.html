@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário do Programador — Aula &amp; Desafio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1E8D6;
+    --paper-alt:#E8DEC5;
+    --ink:#262A25;
+    --ink-soft:#5B5847;
+    --rule:#CBBFA0;
+    --pine:#2F5D50;
+    --pine-soft:#3F7566;
+    --highlight:#F0BB3E;
+    --code-bg:#1B211D;
+    --code-ink:#E8E6DC;
+    --red-pen:#A6503C;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:#DCD2B6;
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:920px;
+    margin:0 auto;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 37px,
+        var(--rule) 38px
+      ),
+      var(--paper);
+    background-position:0 148px;
+    min-height:100vh;
+    position:relative;
+    padding:0 0 80px 0;
+    box-shadow:0 0 0 1px rgba(0,0,0,.04), 0 30px 60px -20px rgba(0,0,0,.35);
+  }
+
+  .page::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; left:64px;
+    width:2px;
+    background:var(--red-pen);
+    opacity:.35;
+  }
+
+  header{
+    padding:46px 72px 22px 88px;
+  }
+
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    color:var(--pine);
+    margin:0 0 6px 0;
+  }
+
+  h1{
+    font-family:'Caveat',cursive;
+    font-weight:700;
+    font-size:56px;
+    line-height:1;
+    margin:0 0 10px 0;
+    color:var(--ink);
+  }
+
+  header p.lede{
+    margin:0;
+    max-width:56ch;
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.55;
+  }
+
+  nav.tabs{
+    display:flex;
+    gap:6px;
+    padding:0 72px 0 88px;
+    margin-top:26px;
+    border-bottom:2px solid var(--rule);
+  }
+
+  nav.tabs button{
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:transparent;
+    border:none;
+    padding:11px 16px;
+    cursor:pointer;
+    position:relative;
+    top:2px;
+    border-bottom:2px solid transparent;
+  }
+
+  nav.tabs button:hover{ color:var(--ink); }
+
+  nav.tabs button.active{
+    color:var(--pine);
+    border-bottom:2px solid var(--pine);
+  }
+
+  nav.tabs button:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible{
+    outline:2px solid var(--pine);
+    outline-offset:2px;
+  }
+
+  main{
+    padding:34px 72px 0 88px;
+  }
+
+  .view{ display:none; }
+  .view.active{ display:block; animation:fade .25s ease; }
+
+  @keyframes fade{ from{ opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  @media (prefers-reduced-motion: reduce){
+    .view.active{ animation:none; }
+  }
+
+  /* ---------- shared bits ---------- */
+
+  .entry-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:0 0 4px 0;
+  }
+
+  h2{
+    font-family:'Caveat',cursive;
+    font-size:34px;
+    font-weight:700;
+    margin:0 0 4px 0;
+    color:var(--ink);
+  }
+
+  .section-intro{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    line-height:1.6;
+    max-width:62ch;
+    margin:0 0 26px 0;
+  }
+
+  code, .prop{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.92em;
+  }
+
+  .prop{
+    background:var(--paper-alt);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:1px 6px;
+    color:var(--pine);
+  }
+
+  /* ---------- Aula (glossary cards) ---------- */
+
+  .glossary{ display:flex; flex-direction:column; gap:18px; margin-bottom:36px; }
+
+  .glossary-card{
+    background:var(--paper-alt);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:20px 22px;
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:20px;
+  }
+
+  .glossary-card h3{
+    margin:0 0 6px 0;
+    font-size:16.5px;
+    font-weight:700;
+  }
+
+  .glossary-card .prop-line{
+    margin-bottom:10px;
+  }
+
+  .glossary-card p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .glossary-card p + p{ margin-top:8px; }
+
+  .demo{
+    background:var(--paper);
+    border:1px dashed var(--rule);
+    border-radius:5px;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:88px;
+  }
+
+  .demo .swatch-row{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .demo span.swatch{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    padding:4px 8px;
+    border-radius:3px;
+    border:1px solid rgba(0,0,0,.15);
+  }
+
+  .demo p.align-demo{
+    font-size:12.5px;
+    line-height:1.5;
+    margin:0;
+    width:100%;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:640px){
+    .glossary-card{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Desafio ---------- */
+
+  .rules-list{
+    margin:0 0 28px 0;
+    padding-left:20px;
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+  }
+  .rules-list li{ margin-bottom:6px; }
+  .rules-list strong{ color:var(--ink); }
+
+  .mission{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:12px;
+  }
+
+  .mission-item{
+    background:var(--paper-alt);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--pine);
+    border-radius:0 6px 6px 0;
+    padding:16px 20px;
+  }
+
+  .mission-item h4{
+    margin:0 0 6px 0;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .mission-item p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .checklist{
+    margin-top:36px;
+    background:var(--code-bg);
+    border-radius:8px;
+    padding:22px 24px 8px;
+  }
+
+  .checklist h3{
+    font-family:'Caveat',cursive;
+    color:var(--code-ink);
+    font-size:24px;
+    margin:0 0 12px 0;
+  }
+
+  .checklist label{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--code-ink);
+    padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    cursor:pointer;
+  }
+  .checklist label:last-child{ border-bottom:none; }
+  .checklist input{ margin-top:2px; accent-color:var(--highlight); }
+  .checklist label.done{ color:var(--highlight); }
+
+  @media (max-width:760px){
+    header{ padding:36px 24px 18px 44px; }
+    nav.tabs{ padding:0 24px 0 44px; overflow-x:auto; }
+    main{ padding:28px 24px 0 44px; }
+    .page::before{ left:26px; }
+    h1{ font-size:42px; }
+  }
+
+  footer{
+    padding:30px 72px 0 88px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    opacity:.7;
+  }
+  @media (max-width:760px){ footer{ padding:30px 24px 0 44px; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <p class="kicker">turma · html &amp; css básico</p>
+    <h1>Diário do Programador</h1>
+    <p class="lede">Um caderno de referência para revisar o que <span class="prop">id</span>, <span class="prop">class</span> e as três primeiras propriedades de CSS fazem — e um espaço para praticar o desafio até o texto ficar do jeito pedido.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-target="aula">Docs</button>
+    <button class="tab-btn" data-target="desafio">O Desafio</button>
+    <button class="tab-btn" data-target="resultado">Resultado Esperado</button>
+  </nav>
+
+  <main>
+
+    <!-- ===================== AULA ===================== -->
+    <section id="aula" class="view active">
+      <p class="entry-date">verbete · propriedades essenciais</p>
+      <h2>Guia de referência</h2>
+      <p class="section-intro">Um catálogo com várias propriedades CSS. Explore o que cada uma faz e escolha as regras certas para completar o desafio.</p>
+
+      <div class="glossary">
+
+        <article class="glossary-card">
+          <div>
+            <h3>Espaçamento externo</h3>
+            <p class="prop-line"><span class="prop">margin</span></p>
+            <p>Cria um espaço fora do elemento, empurrando os outros elementos para longe dele. Pode ser usado para afastar um parágrafo do outro.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="background:rgba(0,0,0,.05); padding:8px;">
+              <span class="swatch" style="margin:4px; background:var(--paper);">margin: 4px</span>
+              <span class="swatch" style="margin:16px; background:var(--paper);">margin: 16px</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Cor de fundo</h3>
+            <p class="prop-line"><span class="prop">background-color</span></p>
+            <p>Pinta a caixinha invisível que existe atrás de cada parágrafo — não a letra, mas o fundo dela. Sem o traço entre as duas palavras, o navegador não entende o comando.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:gray; color:#fff;">background-color: gray</span>
+              <span class="swatch" style="background:#000; color:#fff;">background-color: black</span>
+              <span class="swatch" style="background:blue; color:#fff;">background-color: blue</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Arredondamento de borda</h3>
+            <p class="prop-line"><span class="prop">border-radius</span></p>
+            <p>Deixa os cantos de um elemento arredondados. Quanto maior o valor, mais redondo fica o canto.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="border-radius:4px; border:1px solid rgba(0,0,0,.15);">border-radius: 4px</span>
+              <span class="swatch" style="border-radius:12px; border:1px solid rgba(0,0,0,.15);">border-radius: 12px</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Cor da letra</h3>
+            <p class="prop-line"><span class="prop">color</span></p>
+            <p>Pinta o texto em si — as letras. O valor é o nome da cor em inglês (como red, blue, green, white, black) ou um código de cor.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="color:red; border-color:red;">color: red</span>
+              <span class="swatch" style="color:#2255cc; border-color:#2255cc;">color: blue</span>
+              <span class="swatch" style="color:#fff; background:#000;">color: white</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Tamanho da fonte</h3>
+            <p class="prop-line"><span class="prop">font-size</span></p>
+            <p>Define o tamanho do texto. Pode ser usado com várias unidades de medida, como <span class="prop">px</span> (pixels), <span class="prop">em</span> ou <span class="prop">rem</span>.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="font-size:12px;">font-size: 12px</span>
+              <span class="swatch" style="font-size:16px;">font-size: 16px</span>
+              <span class="swatch" style="font-size:24px;">font-size: 24px</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Borda</h3>
+            <p class="prop-line"><span class="prop">border</span></p>
+            <p>Adiciona uma linha ao redor do elemento. Você define a espessura, o estilo (solid, dashed, dotted) e a cor.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="border:1px solid #000;">border: 1px solid black</span>
+              <span class="swatch" style="border:2px dashed red;">border: 2px dashed red</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Alinhamento do texto</h3>
+            <p class="prop-line"><span class="prop">text-align</span></p>
+            <p>Decide para onde as linhas do parágrafo se distribuem em relação à página.</p>
+            <p><span class="prop">left</span> alinha à esquerda, <span class="prop">right</span> à direita, <span class="prop">center</span> centraliza, e <span class="prop">justify</span> estica o texto para encostar nas duas margens.</p>
+          </div>
+          <div class="demo">
+            <p class="align-demo" style="text-align:right;">text-align: right →</p>
+            <p class="align-demo" style="text-align:center;">text-align: center</p>
+            <p class="align-demo" style="text-align:justify;">text-align: justify. Este texto se estica para encostar nas duas bordas, esquerda e direita, ao mesmo tempo.</p>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Espaçamento interno</h3>
+            <p class="prop-line"><span class="prop">padding</span></p>
+            <p>Cria um espaço dentro do elemento, empurrando o conteúdo para longe das bordas.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="padding:4px; border:1px solid rgba(0,0,0,.15);">padding: 4px</span>
+              <span class="swatch" style="padding:16px; border:1px solid rgba(0,0,0,.15);">padding: 16px</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Peso da fonte</h3>
+            <p class="prop-line"><span class="prop">font-weight</span></p>
+            <p>Define a espessura da letra. Valores comuns são <span class="prop">normal</span> ou <span class="prop">bold</span> (negrito).</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="font-weight:normal;">font-weight: normal</span>
+              <span class="swatch" style="font-weight:bold;">font-weight: bold</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== DESAFIO ===================== -->
+    <section id="desafio" class="view">
+      <p class="entry-date">missão · o diário do programador</p>
+      <h2>O Desafio</h2>
+      <p class="section-intro">Uma página com 4 parágrafos, escrita só com as tags que vocês já viram — <span class="prop">&lt;html&gt;</span>, <span class="prop">&lt;head&gt;</span>, <span class="prop">&lt;body&gt;</span> e <span class="prop">&lt;p&gt;</span> — estilizada inteiramente pelo CSS.</p>
+
+      <ul class="rules-list">
+        <li>Escreva um texto de sua preferência com <strong>exatamente 4 parágrafos</strong>.</li>
+        <li>A estrutura HTML usa só as tags já estudadas — nada de tags novas.</li>
+        <li>Toda a aparência vem do CSS, usando seletores de <span class="prop">id</span> e <span class="prop">class</span>.</li>
+      </ul>
+
+      <div class="mission">
+        <div class="mission-item">
+          <h4>Parágrafo 1 — o título <span class="prop">#id</span></h4>
+          <p>Elemento único, então usa <span class="prop">id</span>. Precisa ficar centralizado na tela, com a letra azul.</p>
+        </div>
+        <div class="mission-item">
+          <h4>Parágrafos 2 e 3 — o corpo do texto <span class="prop">.class</span></h4>
+          <p>Os dois compartilham o mesmo visual, então usa <span class="prop">class</span> nos dois. Texto justificado e fundo cinza.</p>
+        </div>
+        <div class="mission-item">
+          <h4>Parágrafo 4 — a assinatura <span class="prop">#id</span></h4>
+          <p>Outro elemento único, outro <span class="prop">id</span>. Alinhado à direita, fundo preto e letra branca — o contraste final do diário.</p>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>Confere antes de entregar</h3>
+        <label><input type="checkbox" data-check> tenho exatamente 4 parágrafos, só com &lt;p&gt;</label>
+        <label><input type="checkbox" data-check> título tem id próprio, centralizado, letra azul</label>
+        <label><input type="checkbox" data-check> parágrafos 2 e 3 usam a mesma class, justificados, fundo cinza</label>
+        <label><input type="checkbox" data-check> assinatura tem id próprio, alinhada à direita, fundo preto e letra branca</label>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADO ===================== -->
+    <section id="resultado" class="view">
+      <p class="entry-date">gabarito · visual esperado</p>
+      <h2>Como deve ficar</h2>
+      <p class="section-intro">Este é o visual esperado após você aplicar as regras corretas no seu CSS. Note como o texto se comporta em cada bloco.</p>
+
+      <img src="resultado.png" alt="Resultado esperado do desafio" style="max-width:100%; border:1px solid var(--rule); border-radius:8px; margin-top:24px; display:block;">
+    </section>
+
+  </main>
+
+  <footer>diário do programador — material de apoio da aula</footer>
+</div>
+
+<script>
+  // ---------- tabs ----------
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const views = document.querySelectorAll('.view');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      views.forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+
+  // ---------- checklist ----------
+  document.querySelectorAll('.checklist input[data-check]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      chk.closest('label').classList.toggle('done', chk.checked);
+    });
+  });
+
+</script>
+
+</body>
+</html>
