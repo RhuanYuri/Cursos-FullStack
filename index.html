@@ -338,7 +338,7 @@
   <header>
     <p class="kicker">turma · html &amp; css básico</p>
     <h1>Diário do Programador</h1>
-    <p class="lede">Um caderno de referência para revisar o que <span class="prop">id</span>, <span class="prop">class</span> e as três primeiras propriedades de CSS fazem — e um espaço para praticar o desafio até o texto ficar do jeito pedido.</p>
+    <p class="lede">Um caderno de referência para revisar a estrutura do HTML, os atributos <span class="prop">id</span> e <span class="prop">class</span>, e o que as principais propriedades de CSS fazem — e um espaço para praticar o desafio até o texto ficar do jeito pedido.</p>
   </header>
 
   <nav class="tabs">
@@ -351,11 +351,236 @@
 
     <!-- ===================== AULA ===================== -->
     <section id="aula" class="view active">
-      <p class="entry-date">verbete · propriedades essenciais</p>
-      <h2>Guia de referência</h2>
-      <p class="section-intro">Um catálogo com várias propriedades CSS. Explore o que cada uma faz e escolha as regras certas para completar o desafio.</p>
+      <p class="entry-date">verbete · tags essenciais</p>
+      <h2>Guia de HTML</h2>
+      <p class="section-intro">O esqueleto da sua página. Conheça as principais tags para estruturar seus textos, links e imagens.</p>
 
       <div class="glossary">
+
+        <article class="glossary-card">
+          <div>
+            <h3>Estrutura principal</h3>
+            <p class="prop-line"><span class="prop">&lt;html&gt;</span></p>
+            <p>A tag raiz que abraça todo o conteúdo da página. Tudo o que faz parte do documento fica dentro dela.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;html&gt;...&lt;/html&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Configurações da página</h3>
+            <p class="prop-line"><span class="prop">&lt;head&gt;</span></p>
+            <p>O cabeçalho do documento. Aqui ficam as informações invisíveis para o usuário, mas essenciais para o navegador, como o título da aba.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;head&gt;...&lt;/head&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Conectar arquivos</h3>
+            <p class="prop-line"><span class="prop">&lt;link&gt;</span></p>
+            <p>Usado dentro do &lt;head&gt; para conectar um arquivo externo à página, como uma folha de estilos CSS. O atributo <span class="prop">href</span> diz onde o arquivo está.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;link rel="stylesheet" href="style.css"&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Conteúdo visível</h3>
+            <p class="prop-line"><span class="prop">&lt;body&gt;</span></p>
+            <p>O corpo da página. Tudo o que você vê na tela (textos, imagens, botões) fica dentro desta tag.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;body&gt;...&lt;/body&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Parágrafo</h3>
+            <p class="prop-line"><span class="prop">&lt;p&gt;</span></p>
+            <p>A tag usada para criar blocos de texto normais. É a base para escrever conteúdos longos na web.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;p&gt;Texto&lt;/p&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Identificador único</h3>
+            <p class="prop-line"><span class="prop">id</span></p>
+            <p>Um atributo que dá um nome único a um elemento (como um CPF). Só pode existir um id igual na página. No CSS, é selecionado usando a cerquilha <span class="prop">#nome</span>.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">id="titulo"</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--highlight); border:none;">#titulo { }</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Classe ou grupo</h3>
+            <p class="prop-line"><span class="prop">class</span></p>
+            <p>Agrupa elementos parecidos (como um uniforme de time). Vários elementos podem usar a mesma classe. No CSS, é selecionada com um ponto <span class="prop">.nome</span>.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">class="texto"</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--highlight); border:none;">.texto { }</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Títulos</h3>
+            <p class="prop-line"><span class="prop">&lt;h1&gt;</span> até <span class="prop">&lt;h6&gt;</span></p>
+            <p>Usados para criar cabeçalhos. O &lt;h1&gt; é o mais importante (o título principal), e o &lt;h6&gt; é o menos importante.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: center; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;h1&gt;Título&lt;/h1&gt;</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;h2&gt;Subtítulo&lt;/h2&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Links</h3>
+            <p class="prop-line"><span class="prop">&lt;a&gt;</span></p>
+            <p>Cria um link para outra página. Usa o atributo <span class="prop">href</span> para definir o endereço de destino.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;a href="site.com"&gt;Clique&lt;/a&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Imagens</h3>
+            <p class="prop-line"><span class="prop">&lt;img&gt;</span></p>
+            <p>Insere uma imagem na página. É uma tag que não tem fechamento. O atributo <span class="prop">src</span> diz de onde a imagem vem e o <span class="prop">alt</span> dá um texto alternativo.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;img src="foto.jpg" alt="Foto"&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Listas</h3>
+            <p class="prop-line"><span class="prop">&lt;ul&gt;</span>, <span class="prop">&lt;ol&gt;</span> e <span class="prop">&lt;li&gt;</span></p>
+            <p>Criam listas de itens. O &lt;ul&gt; faz uma lista com bolinhas, o &lt;ol&gt; com números, e o &lt;li&gt; é cada item da lista.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: center; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;ul&gt;</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none; margin-left: 12px;">&lt;li&gt;Item&lt;/li&gt;</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;/ul&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Recipientes Genéricos</h3>
+            <p class="prop-line"><span class="prop">&lt;div&gt;</span> e <span class="prop">&lt;span&gt;</span></p>
+            <p>A &lt;div&gt; é uma caixa de bloco genérica usada para agrupar conteúdos. O &lt;span&gt; é genérico, mas de linha (não quebra a linha do texto).</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: center; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;div&gt;Bloco&lt;/div&gt;</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">Texto &lt;span&gt;em linha&lt;/span&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Ênfase Forte</h3>
+            <p class="prop-line"><span class="prop">&lt;strong&gt;</span></p>
+            <p>Destaca um trecho importante do texto. Por padrão, os navegadores deixam esse texto em negrito.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row">
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none;">&lt;strong&gt;Atenção!&lt;/strong&gt;</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="entry-date" style="margin-top: 48px;">verbete · propriedades essenciais</p>
+      <h2>Guia de CSS</h2>
+      <p class="section-intro">Um catálogo com várias propriedades CSS. Explore o que cada uma faz e escolha as regras certas para pintar e posicionar seus elementos.</p>
+
+      <div class="glossary">
+
+        <article class="glossary-card">
+          <div>
+            <h3>Seletor de Tag</h3>
+            <p class="prop-line"><span class="prop">tag</span></p>
+            <p>Seleciona todos os elementos de um certo tipo. Basta escrever o nome da tag, sem nenhum símbolo antes.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--highlight); border:none;">p { color: blue; }</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none; font-size:10px;">Afeta todos os &lt;p&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Seletor de Classe</h3>
+            <p class="prop-line"><span class="prop">.classe</span></p>
+            <p>Seleciona elementos que têm o atributo class correspondente. Usa-se um ponto <span class="prop">.</span> antes do nome da classe.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--highlight); border:none;">.destaque { color: red; }</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none; font-size:10px;">Afeta &lt;p class="destaque"&gt;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glossary-card">
+          <div>
+            <h3>Seletor de ID</h3>
+            <p class="prop-line"><span class="prop">#id</span></p>
+            <p>Seleciona um elemento único que tem o atributo id correspondente. Usa-se o símbolo da cerquilha <span class="prop">#</span> antes do nome.</p>
+          </div>
+          <div class="demo">
+            <div class="swatch-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+              <span class="swatch" style="background:var(--code-bg); color:var(--highlight); border:none;">#cabecalho { color: green; }</span>
+              <span class="swatch" style="background:var(--code-bg); color:var(--code-ink); border:none; font-size:10px;">Afeta &lt;p id="cabecalho"&gt;</span>
+            </div>
+          </div>
+        </article>
 
         <article class="glossary-card">
           <div>
